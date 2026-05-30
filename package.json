@@ -1,0 +1,86 @@
+{
+  "name": "instagram-downloader",
+  "version": "1.0.0",
+  "description": "CLI em Node.js/TypeScript para obter metadados e baixar vídeos de posts e reels públicos do Instagram.",
+  "main": "./dist/main.js",
+  "bin": {
+    "instagram-downloader": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx watch ./src/main.ts",
+    "build": "tsc --noEmit && tsup",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "lint:check": "eslint --ext .ts src",
+    "type-check": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "prebuild": "npm run lint && npm run type-check",
+    "commit": "cz",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "instagram",
+    "download",
+    "downloader",
+    "node.js",
+    "typescript"
+  ],
+  "author": {
+    "name": "Bruno César",
+    "email": "bruceskills@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bruceskills/instagram-downloader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bruceskills/instagram-downloader/issues"
+  },
+  "homepage": "https://github.com/bruceskills/instagram-downloader#readme",
+  "lint-staged": {
+    "src/**/*.{ts,js}": [
+      "eslint --fix"
+    ],
+    "src/**/*.ts": [
+      "sh -c 'tsc --noEmit'"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.16.1",
+    "cheerio": "^1.2.0",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.0.2",
+    "@commitlint/config-conventional": "^21.0.2",
+    "@eslint/js": "^10.0.1",
+    "@types/cheerio": "^0.22.35",
+    "@types/node": "^25.9.1",
+    "commitizen": "^4.3.1",
+    "cz-conventional-changelog": "^3.3.0",
+    "eslint": "^10.4.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "glob": "^13.0.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.8.3",
+    "tsc-alias": "^1.8.17",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.4"
+  }
+}
